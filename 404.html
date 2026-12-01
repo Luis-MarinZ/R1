@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Luis Marín</title>
-<meta name="description" content="3D artist specializing in product and packaging visualization. Modeling, materials, lighting and rendering in Blender.">
+<meta name="description" content="3D artist specializing in product and packaging visualization and animation. Modeling, materials, lighting, rendering and animation in Blender.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M6.5%209v14h6.5M17%2023V9l4.5%208L26%209v14%22%20fill%3D%22none%22%20stroke%3D%22%23f0f0ee%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22square%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="stylesheet" href="https://luis-marinz.github.io/R1/static/site.css?v=cd0aa59e7b">
 <style>
 :root {
   color-scheme: dark;
@@ -747,6 +748,73 @@ a:hover {
   }
 }
 
+@media (min-width: 760px) {
+  .intro--reel .intro-text {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem 4rem;
+  }
+
+  .intro--reel .intro-name {
+    font-size: clamp(2.5rem, 8cqi, 5.5rem);
+  }
+
+  .intro--reel .intro-contact {
+    margin-top: 1rem;
+  }
+
+  .intro--reel .piece {
+    width: 100%;
+  }
+}
+
+.intro--reel {
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.demo {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.scrub {
+  margin: 0;
+}
+
+.scrub-stage {
+  position: relative;
+  width: min(100%, 70vh * var(--ar));
+  margin-inline: auto;
+  aspect-ratio: var(--ar);
+}
+
+.scrub-stage img,
+.scrub-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scrub-canvas {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.scrub.is-live {
+  height: 210vh;
+}
+
+.scrub.is-live .scrub-stage {
+  position: sticky;
+  top: 15vh;
+}
+
+.scrub.is-live .scrub-canvas {
+  visibility: visible;
+}
+
 .notfound {
   padding-block: clamp(4rem, 12vw, 9rem);
 }
@@ -774,11 +842,11 @@ a:hover {
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header wrap" id="top">
-<a class="brand" href="./" data-path="">Luis Marín</a>
+<a class="brand" href="https://luis-marinz.github.io/R1/" data-path="">Luis Marín</a>
 <nav class="nav" aria-label="Main">
 <ul role="list">
-<li><a href="./#work" data-path="#work">Work</a></li>
-<li><a href="./#about" data-path="#about">About</a></li>
+<li><a href="https://luis-marinz.github.io/R1/#work" data-path="#work">Work</a></li>
+<li><a href="https://luis-marinz.github.io/R1/#about" data-path="#about">About</a></li>
 <li><a href="mailto:luismarinzabala1@gmail.com">Email</a></li>
 </ul>
 </nav>
@@ -787,26 +855,7 @@ a:hover {
 <p class="label">404</p>
 <h1 class="project-title">Page not found</h1>
 <p>This page doesn't exist or has moved.</p>
-<p><a href="./" data-path="">Go to the home page</a> or write to <a href="mailto:luismarinzabala1@gmail.com">luismarinzabala1@gmail.com</a>.</p>
+<p><a href="https://luis-marinz.github.io/R1/" data-path="">Go to the home page</a> or write to <a href="mailto:luismarinzabala1@gmail.com">luismarinzabala1@gmail.com</a>.</p>
 </main>
-<script>
-(function () {
-  var seg = location.pathname.split("/").filter(Boolean);
-  var bases = seg.length > 1 || (seg.length && seg[0].indexOf(".") < 0) ? ["/" + seg[0] + "/", "/"] : ["/"];
-  var links = document.querySelectorAll("[data-path]");
-  function tryBase(i) {
-    if (i >= bases.length) return;
-    fetch(bases[i] + "static/favicon.svg", { method: "HEAD" }).then(function (r) {
-      if (!r.ok) return tryBase(i + 1);
-      links.forEach(function (a) { a.href = bases[i] + a.getAttribute("data-path"); });
-      var css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = bases[i] + "static/site.css?v=3507532078";
-      document.head.appendChild(css);
-    }, function () { tryBase(i + 1); });
-  }
-  tryBase(0);
-})();
-</script>
 </body>
 </html>

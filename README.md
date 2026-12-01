@@ -18,6 +18,7 @@ Todas las rutas son relativas, así que el sitio funciona igual en `usuario.gith
 | `tools/build.py` | Genera el sitio | — |
 | `tools/check.py` | Comprueba enlaces, recursos y reglas básicas | — |
 | `tools/preparar_assets.py` | Genera `assets/` y `assets.json` desde los originales, que no están en el repo | — |
+| `tools/preparar_animaciones.py` | Genera las animaciones nuevas, el reel y la secuencia de la demo de scroll | — |
 | `index.html`, `404.html`, `work/`, `robots.txt`, `.nojekyll`, `sitemap.xml` | **Generados** por `build.py` | **No**: se sobrescriben |
 
 `work/` se borra y se vuelve a crear en cada build. Cualquier cambio hecho a mano ahí se pierde.
@@ -118,6 +119,10 @@ Añade un objeto a `projects` en la posición donde quieras que aparezca:
 | `media[].label` | No | Pie de la imagen. En el inicio, bajo cada proyecto, se listan estas etiquetas (salvo las de proceso) y «Process» si lo hay. |
 | `media[].process` | No | `true` lo lleva a la sección «Process». |
 | `media[].note` | No | Nota bajo la imagen de proceso. Si todas las notas de la sección son iguales, se muestra una sola vez, bajo el título «Process». |
+| `teaser` | No | `{ "asset": "id-de-un-video", "alt": "…" }`. En el inicio sustituye a la portada por un video corto (en la página del proyecto se sigue viendo la portada). Lo usa la salsa Tsunami. |
+
+Si un elemento de `media` es una secuencia (`"type": "sequence"` en `assets.json`), no va a la
+galería: sale en su propia sección «Web demo», con su `label` y su `note` bajo el título.
 
 ### 3. Generar, comprobar y revisar
 
@@ -128,10 +133,35 @@ python3 tools/build.py && python3 tools/check.py
 Revisa el resultado en el navegador y haz commit de todo: `content/`, `assets/` y los archivos
 generados.
 
+### Animaciones nuevas, reel y demo de scroll
+
+`tools/preparar_animaciones.py` genera las versiones web de las animaciones añadidas en diciembre
+de 2026 sin tocar los originales (lee de `Descargas` y de `assets/video/`):
+
+- Los videos de Tsunami, Tecnotech, Phone Array, la mascota y Grow, con su póster. Los que tienen
+  sonido lo conservan (`"audio": true`); en la página empiezan en silencio y se activa desde los
+  controles.
+- `assets/video/reel-2026.mp4`: el reel de 25 segundos que va arriba del inicio (`site.reel`).
+  La lista de cortes está en `REEL`; las piezas cuadradas y verticales van encuadradas sobre el
+  color de fondo del sitio, sin recortarlas.
+- `assets/seq/border-spin/`: 90 fotogramas del giro de los audífonos para la demo de scroll.
+
+Si cambias un original o los cortes del reel, vuelve a ejecutarlo y reconstruye:
+
+```bash
+python3 tools/preparar_animaciones.py && python3 tools/build.py && python3 tools/check.py
+```
+
+La demo de scroll no secuestra el scroll: la página baja con normalidad y `site.js` solo dibuja
+el fotograma que corresponde a lo que se ha bajado. Sin JavaScript o con movimiento reducido se ve
+la imagen fija.
+
 ### Cómo se compone la página sola
 
+- Si `site.reel` existe, el reel va arriba, junto al nombre, y todos los proyectos quedan en sus
+  grupos. Si no, el primer proyecto va arriba y no se repite en la lista.
 - Los proyectos salen agrupados según el orden de `groups` y, dentro de cada grupo, en el orden de
-  `site.json`. El primero va arriba, junto al nombre, y no se repite en la lista.
+  `site.json`.
 - En el primer grupo, las imágenes apaisadas ocupan todo el ancho y las cuadradas y verticales
   alternan de lado con el texto. Los demás grupos van en filas más bajas.
 - En las páginas de proyecto, el resto de imágenes se reparte en filas de la misma altura.
@@ -141,7 +171,8 @@ generados.
 
 Los textos se cambian en `content/site.json`; después, reconstruye.
 
-`site.url` está vacío a propósito. Mientras lo esté, el build omite todo lo que necesita una URL
+`site.url` vale `https://luis-marinz.github.io/R1/`, la dirección donde GitHub Pages ya sirve el
+sitio. Si algún día lo dejas vacío, el build omite todo lo que necesita una URL
 absoluta: `canonical`, `og:url`, `og:image` (la imagen al compartir el enlace), la tarjeta de
 Twitter/X, `sitemap.xml` y la línea `Sitemap:` de `robots.txt`. Cuando el sitio esté publicado,
 pon la dirección real (por ejemplo `https://luis-marinz.github.io/R1/`) y reconstruye, para que
@@ -172,7 +203,7 @@ Notas:
 No usa analítica, cookies, rastreadores, formularios ni recursos de otros dominios. El único
 contacto es el enlace `mailto:`. El único JavaScript es `static/site.js`, que reproduce los videos
 solo mientras están en pantalla y si el sistema no pide movimiento reducido (si pausas uno a mano,
-no vuelve a arrancar solo), y el script de la 404. Sin JavaScript se ve todo el contenido y los
+no vuelve a arrancar solo) y mueve la demo de scroll, y el script de la 404. Sin JavaScript se ve todo el contenido y los
 videos se reproducen con sus controles.
 
 La fuente es [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL Open Font License 1.1, ver

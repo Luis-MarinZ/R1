@@ -437,5 +437,146 @@
     "width": 1080,
     "height": 1080,
     "poster": "rayquaza-video-poster"
+  },
+  "tsunami-video-poster": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/tsunami-video-poster-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "tsunami-video": {
+    "type": "video",
+    "src": "assets/video/tsunami-video.mp4",
+    "width": 1920,
+    "height": 1080,
+    "poster": "tsunami-video-poster",
+    "audio": true
+  },
+  "tsunami-loop-poster": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/tsunami-loop-poster-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "tsunami-loop": {
+    "type": "video",
+    "src": "assets/video/tsunami-loop.mp4",
+    "width": 1920,
+    "height": 1080,
+    "poster": "tsunami-loop-poster",
+    "audio": false
+  },
+  "tecnotech-video-poster": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/tecnotech-video-poster-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "tecnotech-video": {
+    "type": "video",
+    "src": "assets/video/tecnotech-video.mp4",
+    "width": 1920,
+    "height": 1080,
+    "poster": "tecnotech-video-poster",
+    "audio": true
+  },
+  "phone-array-video-poster": {
+    "type": "image",
+    "width": 1080,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/phone-array-video-poster-1080.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "phone-array-video": {
+    "type": "video",
+    "src": "assets/video/phone-array-video.mp4",
+    "width": 1080,
+    "height": 1080,
+    "poster": "phone-array-video-poster",
+    "audio": true
+  },
+  "mascot-loop-poster": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/mascot-loop-poster-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "mascot-loop": {
+    "type": "video",
+    "src": "assets/video/mascot-loop.mp4",
+    "width": 1920,
+    "height": 1080,
+    "poster": "mascot-loop-poster",
+    "audio": false
+  },
+  "grow-video-poster": {
+    "type": "image",
+    "width": 720,
+    "height": 1280,
+    "sources": [
+      {
+        "src": "assets/img/grow-video-poster-720.webp",
+        "width": 720
+      }
+    ]
+  },
+  "grow-video": {
+    "type": "video",
+    "src": "assets/video/grow-video.mp4",
+    "width": 720,
+    "height": 1280,
+    "poster": "grow-video-poster",
+    "audio": true
+  },
+  "reel-2026-poster": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/reel-2026-poster-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "reel-2026": {
+    "type": "video",
+    "src": "assets/video/reel-2026.mp4",
+    "width": 1920,
+    "height": 1080,
+    "poster": "reel-2026-poster",
+    "audio": false
+  },
+  "border-spin": {
+    "type": "sequence",
+    "dir": "assets/seq/border-spin",
+    "count": 90,
+    "ext": "webp",
+    "width": 900,
+    "height": 900
   }
 }

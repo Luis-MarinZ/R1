@@ -120,6 +120,8 @@ class Checker:
         for aid, a in self.assets.items():
             where = f"assets.json › {aid}"
             files = [s.get("src") for s in a.get("sources", [])]
+            if a.get("type") == "sequence":
+                files = self.sequence_files(a)
             if a.get("type") == "video":
                 files.append(a.get("src"))
                 if a.get("poster") not in self.assets:
@@ -130,6 +132,12 @@ class Checker:
         og = self.site.get("site", {}).get("og_image")
         if og and not (ROOT / og).is_file():
             self.error("site.json", f"og_image apunta a {og}, que no existe")
+
+    @staticmethod
+    def sequence_files(a):
+        """Fotogramas de una secuencia (dir/000.ext …), como los nombra build.py."""
+        count = a.get("count") if isinstance(a.get("count"), int) else 0
+        return [f"{a.get('dir')}/{i:03d}.{a.get('ext', 'webp')}" for i in range(count)]
 
     # 2. y 3. enlaces y recursos ------------------------------------------------
 
@@ -237,7 +245,12 @@ class Checker:
                 self.error(where, '<img> sin loading="lazy"')
         if priority > 1:
             self.error(rel, f'hay {priority} imágenes con fetchpriority="high"; debe haber una')
-        if page.imgs and priority == 0 and rel != "404.html":
+        # Si lo primero de la página es un video (el reel), su póster es lo que se
+        # pinta primero y ninguna imagen necesita prioridad.
+        first_img = min((line for _, line in page.imgs), default=None)
+        first_video = min((line for _, line in page.videos), default=None)
+        video_first = first_video is not None and (first_img is None or first_video < first_img)
+        if page.imgs and priority == 0 and rel != "404.html" and not video_first:
             self.error(rel, 'ninguna imagen lleva fetchpriority="high"')
         for a, line in page.videos:
             where = f"{rel}:{line}"
@@ -293,6 +306,14 @@ class Checker:
         for css in sorted(css_files):
             self.check_css(css)
         self.check_seo_files()
+
+        # Los fotogramas de una secuencia los pide site.js; cuentan como usados si
+        # alguna página muestra el primero.
+        for a in self.assets.values():
+            if a.get("type") == "sequence":
+                files = self.sequence_files(a)
+                if files and files[0] in self.used:
+                    self.used.update(files)
 
         unused = sorted(
             p.relative_to(ROOT).as_posix()

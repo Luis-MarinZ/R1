@@ -762,6 +762,79 @@ a:hover {
   }
 }
 
+/* Inicio: reel arriba, a todo el ancho, con el texto en una sola franja para
+   que la mayor parte del reel quede en la primera pantalla */
+
+@media (min-width: 760px) {
+  .intro--reel .intro-text {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem 4rem;
+  }
+
+  .intro--reel .intro-name {
+    font-size: clamp(2.5rem, 8cqi, 5.5rem);
+  }
+
+  .intro--reel .intro-contact {
+    margin-top: 1rem;
+  }
+
+  .intro--reel .piece {
+    width: 100%;
+  }
+}
+
+.intro--reel {
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* Proyecto: demo de scroll. Sin JavaScript es una imagen fija; con él, la
+   figura se alarga y el lienzo queda fijo mientras la página baja con normalidad. */
+
+.demo {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.scrub {
+  margin: 0;
+}
+
+.scrub-stage {
+  position: relative;
+  width: min(100%, 70vh * var(--ar));
+  margin-inline: auto;
+  aspect-ratio: var(--ar);
+}
+
+.scrub-stage img,
+.scrub-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scrub-canvas {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.scrub.is-live {
+  height: 210vh;
+}
+
+.scrub.is-live .scrub-stage {
+  position: sticky;
+  top: 15vh;
+}
+
+.scrub.is-live .scrub-canvas {
+  visibility: visible;
+}
+
 /* 404 */
 
 .notfound {

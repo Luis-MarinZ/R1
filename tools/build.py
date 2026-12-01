@@ -112,13 +112,24 @@ def validate(data, assets) -> list:
         return ["assets.json: debe ser un objeto {id: datos}"]
     for aid, a in assets.items():
         where = f"assets.json › {aid}"
-        if not isinstance(a, dict) or a.get("type") not in ("image", "video"):
-            errors.append(f"{where}: «type» debe ser image o video")
+        if not isinstance(a, dict) or a.get("type") not in ("image", "video", "sequence"):
+            errors.append(f"{where}: «type» debe ser image, video o sequence")
             continue
         for key in ("width", "height"):
             if not isinstance(a.get(key), int) or a[key] <= 0:
                 errors.append(f"{where}: «{key}» debe ser un entero positivo")
-        if a["type"] == "image":
+        if a["type"] == "sequence":
+            count = a.get("count")
+            if not isinstance(a.get("dir"), str):
+                errors.append(f"{where}: «dir» debe ser la carpeta de los fotogramas")
+                continue
+            if not isinstance(count, int) or count < 2:
+                errors.append(f"{where}: «count» debe ser un entero de 2 o más")
+                continue
+            missing = [f for f in sequence_files(a) if not (ROOT / f).is_file()]
+            if missing:
+                errors.append(f"{where}: faltan {len(missing)} fotogramas, el primero {missing[0]}")
+        elif a["type"] == "image":
             sources = a.get("sources")
             if not isinstance(sources, list) or not sources:
                 errors.append(f"{where}: necesita al menos una variante en «sources»")
@@ -162,6 +173,13 @@ def validate(data, assets) -> list:
     og = site.get("og_image")
     if og is not None and (not isinstance(og, str) or not (ROOT / og).is_file()):
         errors.append(f"site: «og_image» apunta a un archivo que no existe ({og})")
+    reel = site.get("reel")
+    if reel is not None:
+        if not isinstance(reel, dict) or assets.get(reel.get("asset"), {}).get("type") != "video":
+            errors.append("site: «reel» debe ser {asset, alt, label} con un video de assets.json")
+        else:
+            text(reel, "alt", "site › reel")
+            text(reel, "label", "site › reel")
 
     groups = data.get("groups")
     if not isinstance(groups, list) or not groups:
@@ -219,7 +237,20 @@ def validate(data, assets) -> list:
             errors.append(f"{where}: la portada «{cover}» no está en assets.json")
         elif cover not in seen:
             errors.append(f"{where}: la portada «{cover}» debe estar también en «media» (su alt sale de ahí)")
+        elif assets[cover]["type"] == "sequence":
+            errors.append(f"{where}: la portada no puede ser una secuencia")
+        teaser = p.get("teaser")
+        if teaser is not None:
+            if not isinstance(teaser, dict) or assets.get(teaser.get("asset"), {}).get("type") != "video":
+                errors.append(f"{where}: «teaser» debe ser {{asset, alt}} con un video de assets.json")
+            else:
+                text(teaser, "alt", f"{where} › teaser")
     return errors
+
+
+def sequence_files(a) -> list:
+    """Rutas de los fotogramas de una secuencia: dir/000.ext … dir/NNN.ext."""
+    return [f"{a['dir']}/{i:03d}.{a.get('ext', 'webp')}" for i in range(a["count"])]
 
 
 # --------------------------------------------------------------------------
@@ -315,11 +346,30 @@ class Site:
             return self.video(m["asset"], m["alt"], root)
         return self.img(m["asset"], m["alt"], sizes, root, priority)
 
+    def sequence(self, m, root) -> str:
+        """Demo de scroll: sin JavaScript (o con movimiento reducido) es una imagen
+        fija; site.js la convierte en un lienzo que sigue el scroll sin secuestrarlo."""
+        a = self.assets[m["asset"]]
+        first = f"{root}{url_path(sequence_files(a)[0])}"
+        base = f"{root}{url_path(a['dir'])}/"
+        return (
+            f'<figure class="scrub" data-scrub data-base="{base}" data-count="{a["count"]}" '
+            f'data-ext="{e(a.get("ext", "webp"))}" style="--ar:{fmt(a["width"] / a["height"])}">\n'
+            f'<div class="scrub-stage"><img src="{first}" width="{a["width"]}" '
+            f'height="{a["height"]}" alt="{e(m["alt"])}" loading="lazy" decoding="async">'
+            f'<canvas class="scrub-canvas" width="{a["width"]}" height="{a["height"]}" '
+            f'aria-hidden="true"></canvas></div>\n</figure>'
+        )
+
     def cover_media(self, p) -> dict:
         return next(m for m in p["media"] if m["asset"] == p["cover"])
 
+    def home_media(self, p) -> dict:
+        """En el inicio, el «teaser» (un video corto) sustituye a la portada."""
+        return p.get("teaser") or self.cover_media(p)
+
     def has_video(self, p) -> bool:
-        return any(self.assets[m["asset"]]["type"] == "video" for m in p["media"])
+        return any(self.assets[m["asset"]]["type"] in ("video", "sequence") for m in p["media"])
 
     def extras(self, p) -> str:
         """Qué más trae el proyecto, con las etiquetas de site.json."""
@@ -477,8 +527,31 @@ class Site:
 </figure>
 </section>"""
 
+    def intro_reel(self, section_id="") -> str:
+        """Presentación con el reel debajo del texto, casi entero en la primera pantalla."""
+        s = self.site
+        reel = s["reel"]
+        ratio = self.ratio(reel["asset"])
+        id_attr = f' id="{section_id}"' if section_id else ""
+        return f"""<section class="intro intro--reel wrap"{id_attr} aria-labelledby="intro-name">
+<div class="intro-text">
+<div>
+<h1 class="intro-name" id="intro-name">{e(s["name"])}</h1>
+<p class="intro-role">{e(s["role"])}</p>
+</div>
+<div>
+<p class="intro-tagline">{e(s["tagline"])}</p>
+<p class="intro-contact"><span class="label">Email</span> <a class="email-link" href="mailto:{e(s["email"])}">{e(s["email"])}</a></p>
+</div>
+</div>
+<figure class="piece" style="--ar:{fmt(ratio)}">
+{self.video(reel["asset"], reel["alt"], "")}
+<figcaption class="piece-cap"><span class="label">{e(reel["label"])}</span> <span class="cap-note">{e(reel.get("note", ""))}</span></figcaption>
+</figure>
+</section>"""
+
     def work_item(self, p, flip: bool) -> str:
-        ratio = self.ratio(p["cover"])
+        ratio = self.ratio(self.home_media(p)["asset"])
         kind = shape(ratio)
         if kind == "wide":
             sizes = f"(min-width: {WIDE}px) {MAX}px, 92vw"
@@ -491,7 +564,7 @@ class Site:
         meta_html = f'\n<p class="work-meta label">{e(meta)}</p>' if meta else ""
         credit = f'\n<p class="cap-note">{e(p["credit"])}</p>' if p.get("credit") else ""
         return f"""<li class="{classes}" style="--ar:{fmt(ratio)}">
-<div class="work-media">{self.media_el(self.cover_media(p), sizes, "")}</div>
+<div class="work-media">{self.media_el(self.home_media(p), sizes, "")}</div>
 <div class="work-text">
 <div class="work-head"><span class="label">{self.number[p["slug"]]}</span>
 <h3 class="work-title"><a class="card-link" href="work/{p["slug"]}/">{heading(p["title"])}</a></h3></div>
@@ -508,7 +581,7 @@ class Site:
         if meta:
             credit += f'\n<p class="cap-meta label">{e(meta)}</p>'
         return f"""<article class="jitem card" style="--ar:{fmt(ratio)}">
-{self.media_el(self.cover_media(p), sizes, "")}
+{self.media_el(self.home_media(p), sizes, "")}
 <div class="cap"><span class="label">{self.number[p["slug"]]}</span>
 <h3 class="cap-title"><a class="card-link" href="work/{p["slug"]}/">{heading(p["title"])}</a></h3>{credit}
 </div>
@@ -521,14 +594,14 @@ class Site:
         if primary:
             lis, flip = [], False
             for p in items:
-                tall_or_square = shape(self.ratio(p["cover"])) != "wide"
+                tall_or_square = shape(self.ratio(self.home_media(p)["asset"])) != "wide"
                 lis.append(self.work_item(p, flip and tall_or_square))
                 if tall_or_square:
                     flip = not flip
             body = '<ol class="works" role="list">\n' + "\n".join(lis) + "\n</ol>"
             cls = "group group--primary"
         else:
-            body = self.rows([(p["cover"], p) for p in items], self.tile,
+            body = self.rows([(self.home_media(p)["asset"], p) for p in items], self.tile,
                              ROW_H_SECONDARY, target=3.6)
             cls = "group group--secondary"
         return f"""<section class="{cls} wrap"{id_attr} aria-labelledby="{gid}">
@@ -574,13 +647,20 @@ class Site:
 </section>"""
 
     def home(self) -> str:
-        first, rest = self.projects[0], self.projects[1:]
+        # Con reel, el reel va arriba y todos los proyectos quedan en sus grupos;
+        # sin reel, el primer proyecto hace de pieza de presentación.
+        has_reel = bool(self.site.get("reel"))
+        rest = self.projects if has_reel else self.projects[1:]
         groups = [(i, g, [p for p in rest if p["group"] == g["id"]])
                   for i, g in enumerate(self.groups)]
         groups = [(i, g, items) for i, g, items in groups if items]
         # El ancla #work va en el primer grupo con proyectos; si no hay ninguno
         # (solo existe la pieza de arriba), va en la presentación.
-        parts = [self.intro(first, section_id="" if groups else "work")]
+        intro_id = "" if groups else "work"
+        if has_reel:
+            parts = [self.intro_reel(section_id=intro_id)]
+        else:
+            parts = [self.intro(self.projects[0], section_id=intro_id)]
         for n, (i, g, items) in enumerate(groups):
             parts.append(self.group_section(g, items, primary=(i == 0),
                                             anchor="work" if n == 0 else ""))
@@ -592,7 +672,8 @@ class Site:
             title=f"{s['name']} — {s['role']}",
             description=s["description"],
             main="\n".join(parts),
-            scripts=any(self.assets[p["cover"]]["type"] == "video" for p in self.projects),
+            scripts=has_reel or any(
+                self.assets[self.home_media(p)["asset"]]["type"] == "video" for p in self.projects),
             is_home=True,
         )
 
@@ -629,6 +710,8 @@ class Site:
 </div>"""]
 
         rest = [m for m in p["media"] if m is not cover]
+        demos = [m for m in rest if self.assets[m["asset"]]["type"] == "sequence"]
+        rest = [m for m in rest if m not in demos]
         gallery = [m for m in rest if not m.get("process")]
         process = [m for m in rest if m.get("process")]
 
@@ -650,6 +733,14 @@ class Site:
             parts.append('<div class="gallery">\n'
                          + self.rows([(m["asset"], m) for m in gallery], figure, ROW_H)
                          + "\n</div>")
+        for k, m in enumerate(demos):
+            did = f"demo-title-{k + 1}"
+            label = f'<span class="label">{e(m["label"])}</span> ' if m.get("label") else ""
+            note = f'\n<p class="process-note">{label}{e(m.get("note", ""))}</p>' if label or m.get("note") else ""
+            parts.append(f"""<section class="demo" aria-labelledby="{did}">
+<div class="section-head"><h2 class="section-title" id="{did}">Web demo</h2>{note}</div>
+{self.sequence(m, root)}
+</section>""")
         if process:
             note = f'\n<p class="process-note">{e(shared_note)}</p>' if shared_note else ""
             parts.append(f"""<section class="process" aria-labelledby="process-title">

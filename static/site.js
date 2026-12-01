@@ -63,3 +63,94 @@
   if (reduce.addEventListener) reduce.addEventListener("change", onMotionChange);
   else if (reduce.addListener) reduce.addListener(onMotionChange);
 })();
+
+// Demo de scroll: una secuencia de fotogramas que avanza según cuánto se ha
+// bajado por la figura. No intercepta la rueda, el teclado ni el tacto: la página
+// se desplaza como siempre. Con movimiento reducido queda la imagen fija.
+(function () {
+  "use strict";
+  var figs = document.querySelectorAll("figure[data-scrub]");
+  if (!figs.length || !("IntersectionObserver" in window)) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  figs.forEach(function (fig) {
+    var stage = fig.querySelector(".scrub-stage");
+    var canvas = fig.querySelector("canvas");
+    var ctx = canvas.getContext && canvas.getContext("2d");
+    var count = parseInt(fig.getAttribute("data-count"), 10);
+    var base = fig.getAttribute("data-base");
+    var ext = fig.getAttribute("data-ext");
+    if (!ctx || !count || !base) return;
+
+    var frames = [];
+    var drawn = -1;
+    var queued = false;
+
+    function ready(img) {
+      return img && img.complete && img.naturalWidth > 0;
+    }
+
+    function load() {
+      if (frames.length) return;
+      for (var i = 0; i < count; i++) {
+        var img = new Image();
+        img.decoding = "async";
+        img.onload = schedule;
+        img.src = base + ("00" + i).slice(-3) + "." + ext;
+        frames.push(img);
+      }
+    }
+
+    function progress() {
+      var box = fig.getBoundingClientRect();
+      var top = parseFloat(getComputedStyle(stage).top) || 0;
+      var travel = box.height - stage.offsetHeight;
+      if (travel <= 0) return 0;
+      return Math.min(1, Math.max(0, (top - box.top) / travel));
+    }
+
+    function draw() {
+      queued = false;
+      if (!frames.length) return;
+      var want = Math.round(progress() * (count - 1));
+      // Si el fotograma aún no llegó, usa el más cercano que ya esté cargado.
+      for (var d = 0; d < count; d++) {
+        var k = ready(frames[want - d]) ? want - d : ready(frames[want + d]) ? want + d : -1;
+        if (k >= 0) {
+          if (k !== drawn) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(frames[k], 0, 0, canvas.width, canvas.height);
+            drawn = k;
+          }
+          return;
+        }
+      }
+    }
+
+    function schedule() {
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(draw);
+      }
+    }
+
+    function apply() {
+      if (reduce.matches) {
+        fig.classList.remove("is-live");
+        return;
+      }
+      fig.classList.add("is-live");
+      schedule();
+    }
+
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) load();
+    }, { rootMargin: "100% 0px" }).observe(fig);
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    if (reduce.addEventListener) reduce.addEventListener("change", apply);
+    else if (reduce.addListener) reduce.addListener(apply);
+    apply();
+  });
+})();

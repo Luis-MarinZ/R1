@@ -1,9 +1,9 @@
 {
   "site": {
     "name": "Luis Marín",
-    "role": "3D Product Visualization Artist",
-    "url": "",
-    "description": "3D artist specializing in product and packaging visualization. Modeling, materials, lighting and rendering in Blender.",
+    "role": "3D Product Visualization & Animation",
+    "url": "https://luis-marinz.github.io/R1/",
+    "description": "3D artist specializing in product and packaging visualization and animation. Modeling, materials, lighting, rendering and animation in Blender.",
     "tagline": "I don't just render a product, I art-direct it: composition, color and brand storytelling come first.",
     "about": [
       "3D artist specializing in product and packaging visualization, with a Graphic Design background. I turn products and brands into photoreal and stylized renders — beverages, cosmetics, apparel and consumer goods — owning the full pipeline in Blender: modeling, materials, lighting, rendering and compositing.",
@@ -20,6 +20,7 @@
     "skills": [
       "3D Modeling",
       "Product Visualization",
+      "Product Animation",
       "Lighting",
       "Shading",
       "Rendering",
@@ -30,11 +31,13 @@
       "Graphic Design"
     ],
     "software": ["Blender", "Photoshop", "Illustrator", "After Effects", "InDesign"],
-    "og_image": "assets/og.jpg"
+    "og_image": "assets/og.jpg",
+    "reel": { "asset": "reel-2026", "alt": "Reel, 25 seconds, no sound: a hot sauce bottle spinning through sauce and flame, a Frescolita can with falling cherries, keyboard macro shots, a headphones turntable, a ring of phones, a mascot loop, Shiny Rayquaza and a kinetic-type piece that ends on the word GROW.", "label": "Reel 2026", "note": "25 seconds, no sound" }
   },
   "groups": [
     { "id": "product", "label": "Product visualization" },
-    { "id": "stylized", "label": "Stylized and fan art" }
+    { "id": "motion", "label": "Animation and motion" },
+    { "id": "stylized", "label": "Characters and fan art" }
   ],
   "projects": [
     {
@@ -57,6 +60,42 @@
       ]
     },
     {
+      "slug": "tsunami-hot-sauce",
+      "title": "Tsunami Hot Sauce",
+      "group": "product",
+      "cover": "tsunami",
+      "description": [
+        "Product render for a hot sauce brand concept. Single-hue lighting study — everything is driven by one warm key and a controlled falloff, so the glass, the sauce and the peppers read as separate materials without breaking the monochrome mood.",
+        "Blender — modeling, shading, lighting, rendering. Label design by me.",
+        "Includes an 8-second spot: the bottle spins through a ribbon of sauce, a burst of flame clears to reveal the peppers, and the shot settles on the hero frame."
+      ],
+      "media": [
+        { "asset": "tsunami", "alt": "Tsunami hot sauce bottle with red chili peppers at its base, lit by a warm orange glow on a dark red background." },
+        { "asset": "tsunami-video", "alt": "8-second spot for Tsunami hot sauce: sauce ribbon, flame burst and the final hero shot of the bottle with peppers.", "label": "Spot", "note": "8 seconds, with sound. Unmute in the player." }
+      ],
+      "teaser": { "asset": "tsunami-loop", "alt": "Tsunami hot sauce bottle spinning through a ribbon of sauce, then a burst of flame reveals red peppers around it. Loop, no sound." }
+    },
+    {
+      "slug": "border-headphones",
+      "title": "Border — Headphones",
+      "group": "product",
+      "cover": "border",
+      "description": [
+        "Consumer product visualization. Focus on soft-goods shading — the fabric ear cushions and matte plastic had to read as clearly different materials on a neutral background, with no scene to hide behind.",
+        "Modeled, shaded, lit and rendered in Blender.",
+        "Includes a 10-second turntable animation and a full breakdown: clay, wireframe and the four-light setup from two angles. The model is ~7k base polygons driven by bevel + subdivision + mirror — light mesh, controlled by modifiers rather than brute force."
+      ],
+      "media": [
+        { "asset": "border", "alt": "Green and cream Border headphones floating on a warm gray background." },
+        { "asset": "border-video", "alt": "Turntable animation of the Border headphones, 10 seconds, no sound.", "label": "Turntable" },
+        { "asset": "border-spin", "alt": "The Border headphones, shown frame by frame from the turntable animation.", "label": "Scroll-driven spin", "note": "The turntable cut into frames that follow the scroll, the way a product launch page uses them. Scroll to rotate." },
+        { "asset": "border-clay", "alt": "Gray clay render of the headphones on white.", "label": "Clay", "process": true },
+        { "asset": "border-wireframe", "alt": "Wireframe view of the headphones on white.", "label": "Wireframe", "process": true },
+        { "asset": "border-lighting-top", "alt": "Top view in the Blender viewport of the headphones with the four area lights outlined.", "label": "Lighting, top view", "process": true },
+        { "asset": "border-lighting", "alt": "Three-quarter view in the Blender viewport of the headphones with the area lights outlined.", "label": "Lighting, three-quarter view", "process": true }
+      ]
+    },
+    {
       "slug": "sun-cola",
       "title": "The Sun Cola — PET Bottle",
       "group": "product",
@@ -67,19 +106,6 @@
       ],
       "media": [
         { "asset": "sun-cola", "alt": "PET bottle of The Sun Cola covered in condensation on an orange background." }
-      ]
-    },
-    {
-      "slug": "tsunami-hot-sauce",
-      "title": "Tsunami Hot Sauce",
-      "group": "product",
-      "cover": "tsunami",
-      "description": [
-        "Product render for a hot sauce brand concept. Single-hue lighting study — everything is driven by one warm key and a controlled falloff, so the glass, the sauce and the peppers read as separate materials without breaking the monochrome mood.",
-        "Blender — modeling, shading, lighting, rendering. Label design by me."
-      ],
-      "media": [
-        { "asset": "tsunami", "alt": "Tsunami hot sauce bottle with red chili peppers at its base, lit by a warm orange glow on a dark red background." }
       ]
     },
     {
@@ -100,19 +126,6 @@
       ]
     },
     {
-      "slug": "concept-laptop",
-      "title": "Concept Laptop",
-      "group": "product",
-      "cover": "laptop",
-      "description": [
-        "Tech product visualization. Moody, low-key lighting with colored rim light and a reflective floor — the kind of hero shot used for launch banners and landing pages.",
-        "Hard-surface modeling, shading, lighting and rendering in Blender."
-      ],
-      "media": [
-        { "asset": "laptop", "alt": "Open laptop in a dark studio with blue and purple light mirrored on a glossy floor." }
-      ]
-    },
-    {
       "slug": "otisense-serum",
       "title": "The Otisense — Serum Packaging",
       "group": "product",
@@ -127,22 +140,54 @@
       ]
     },
     {
-      "slug": "border-headphones",
-      "title": "Border — Headphones",
+      "slug": "concept-laptop",
+      "title": "Concept Laptop",
       "group": "product",
-      "cover": "border",
+      "cover": "laptop",
       "description": [
-        "Consumer product visualization. Focus on soft-goods shading — the fabric ear cushions and matte plastic had to read as clearly different materials on a neutral background, with no scene to hide behind.",
-        "Modeled, shaded, lit and rendered in Blender.",
-        "Includes a 10-second turntable animation and a full breakdown: clay, wireframe and the four-light setup from two angles. The model is ~7k base polygons driven by bevel + subdivision + mirror — light mesh, controlled by modifiers rather than brute force."
+        "Tech product visualization. Moody, low-key lighting with colored rim light and a reflective floor — the kind of hero shot used for launch banners and landing pages.",
+        "Hard-surface modeling, shading, lighting and rendering in Blender."
       ],
       "media": [
-        { "asset": "border", "alt": "Green and cream Border headphones floating on a warm gray background." },
-        { "asset": "border-video", "alt": "Turntable animation of the Border headphones, 10 seconds, no sound.", "label": "Turntable" },
-        { "asset": "border-clay", "alt": "Gray clay render of the headphones on white.", "label": "Clay", "process": true },
-        { "asset": "border-wireframe", "alt": "Wireframe view of the headphones on white.", "label": "Wireframe", "process": true },
-        { "asset": "border-lighting-top", "alt": "Top view in the Blender viewport of the headphones with the four area lights outlined.", "label": "Lighting, top view", "process": true },
-        { "asset": "border-lighting", "alt": "Three-quarter view in the Blender viewport of the headphones with the area lights outlined.", "label": "Lighting, three-quarter view", "process": true }
+        { "asset": "laptop", "alt": "Open laptop in a dark studio with blue and purple light mirrored on a glossy floor." }
+      ]
+    },
+    {
+      "slug": "grow-kinetic-type",
+      "title": "Grow — Kinetic Typography",
+      "group": "motion",
+      "cover": "grow-video",
+      "description": [
+        "18-second vertical kinetic-typography piece for social. The line — “How do you know you're becoming someone new? You don't announce it, you just live it” — builds word by word over pixel icons and glowing silhouettes, and ends with the letters of GROW dropping in on strings."
+      ],
+      "media": [
+        { "asset": "grow-video", "alt": "Vertical kinetic-typography video: words appear one by one over pixel icons and glowing silhouettes, ending with the hanging letters G, R, O, W.", "label": "Video", "note": "18 seconds, with sound. Unmute in the player." }
+      ]
+    },
+    {
+      "slug": "tecnotech-keyboard",
+      "title": "Tecnotech — Keyboard Spot",
+      "group": "motion",
+      "cover": "tecnotech-video",
+      "description": [
+        "12-second Spanish-language concept spot for Tecnotech, a fictional keyboard brand. Bold type cards — “¿Necesitas un teclado? Entonces… ¡cómpralo ya! Es en serio” (“Need a keyboard? Then… just buy it. Seriously.”) — cut against macro shots of the keycaps and a floating three-quarter view of the board.",
+        "Modeled, shaded, lit and animated in Blender."
+      ],
+      "media": [
+        { "asset": "tecnotech-video", "alt": "Keyboard spot: Spanish type cards on black intercut with macro shots of orange and gray keycaps, ending on the Tecnotech logo.", "label": "Spot", "note": "12 seconds, with sound. Unmute in the player." }
+      ]
+    },
+    {
+      "slug": "phone-array",
+      "title": "Phone Array — Motion Study",
+      "group": "motion",
+      "cover": "phone-array-video",
+      "description": [
+        "4-second motion study. The camera starts on a macro of the phone's frame, pulls back as copies of the handset fan out into an arc, and settles on a full ring against a blue backdrop.",
+        "Modeled, shaded, lit and animated in Blender."
+      ],
+      "media": [
+        { "asset": "phone-array-video", "alt": "Copies of a smartphone fanning out into a ring on a blue background.", "label": "Animation", "note": "4 seconds, with sound. Unmute in the player." }
       ]
     },
     {
@@ -160,6 +205,20 @@
         { "asset": "rayquaza-video", "alt": "Animation of Shiny Rayquaza, 12 seconds, no sound.", "label": "Animation" },
         { "asset": "rayquaza-clay", "alt": "Gray clay render of Rayquaza on white.", "label": "Clay", "process": true },
         { "asset": "rayquaza-wireframe", "alt": "Wireframe view of Rayquaza on white.", "label": "Wireframe", "process": true }
+      ]
+    },
+    {
+      "slug": "claude-mascot-loop",
+      "title": "Claude Mascot — Loop",
+      "group": "stylized",
+      "credit": "Fan art. Claude © Anthropic.",
+      "cover": "mascot-loop",
+      "description": [
+        "Seamless 5-second loop: the camera pulls back from an extreme close-up of the character to a wide shot in front of giant extruded letters, then pushes back in to close the loop.",
+        "Modeled, shaded, lit and animated in Blender."
+      ],
+      "media": [
+        { "asset": "mascot-loop", "alt": "Pink blocky mascot with square eyes standing in front of giant white letters that spell CLAUDE on a blue set. Loop, no sound.", "label": "Loop" }
       ]
     },
     {
