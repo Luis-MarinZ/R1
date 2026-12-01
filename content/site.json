@@ -1,9 +1,9 @@
 {
   "site": {
     "name": "Luis Marín",
-    "role": "3D Product Visualization Artist",
-    "url": "",
-    "description": "3D artist specializing in product and packaging visualization. Modeling, materials, lighting and rendering in Blender.",
+    "role": "3D Product Visualization & Animation",
+    "url": "https://luis-marinz.github.io/R1/",
+    "description": "3D artist specializing in product and packaging visualization and animation. Modeling, materials, lighting, rendering and animation in Blender.",
     "tagline": "I don't just render a product, I art-direct it: composition, color and brand storytelling come first.",
     "about": [
       "3D artist specializing in product and packaging visualization, with a Graphic Design background. I turn products and brands into photoreal and stylized renders — beverages, cosmetics, apparel and consumer goods — owning the full pipeline in Blender: modeling, materials, lighting, rendering and compositing.",
@@ -20,6 +20,7 @@
     "skills": [
       "3D Modeling",
       "Product Visualization",
+      "Product Animation",
       "Lighting",
       "Shading",
       "Rendering",
@@ -30,11 +31,13 @@
       "Graphic Design"
     ],
     "software": ["Blender", "Photoshop", "Illustrator", "After Effects", "InDesign"],
-    "og_image": "assets/og.jpg"
+    "og_image": "assets/og.jpg",
+    "reel": { "asset": "reel-2026", "alt": "Reel, 26 seconds, no sound: a hot sauce bottle spinning through sauce and flame, a Frescolita can with falling cherries, keyboard macro shots, a headphones turntable, a ring of phones, a mascot loop, Shiny Rayquaza and a logo animation that lands on the IDIOMAS mark.", "label": "Reel 2026", "note": "26 seconds, no sound" }
   },
   "groups": [
     { "id": "product", "label": "Product visualization" },
-    { "id": "stylized", "label": "Stylized and fan art" }
+    { "id": "motion", "label": "Animation and motion" },
+    { "id": "stylized", "label": "Characters and fan art" }
   ],
   "projects": [
     {
@@ -51,9 +54,64 @@
         { "asset": "frescolita-hero", "alt": "Two Frescolita Cherry and Cream cans floating with cherries and leaves on a pink background." },
         { "asset": "frescolita-video", "alt": "Product animation of a Frescolita can, 15 seconds, no sound.", "label": "Animation" },
         { "asset": "frescolita-variant", "alt": "Three Frescolita cans on a dark red background, lit from below with a red glow.", "label": "Variant" },
+        { "asset": "frescolita-beige", "alt": "A single Frescolita can floating with cherries on a beige background.", "label": "Variant" },
         { "asset": "frescolita-clay", "alt": "Gray clay render of the can next to a coil of cream topped with cherries.", "label": "Clay", "process": true, "note": "From the standing-can shot in the same series: same can model and cherries." },
         { "asset": "frescolita-wireframe", "alt": "Wireframe view of the can and the coil of cream with cherries.", "label": "Wireframe", "process": true, "note": "From the standing-can shot in the same series: same can model and cherries." },
         { "asset": "frescolita-lighting", "alt": "Blender viewport showing the can on a block with the key light outlined above it.", "label": "Lighting", "process": true, "note": "From the standing-can shot in the same series: same can model and cherries." }
+      ]
+    },
+    {
+      "slug": "tsunami-hot-sauce",
+      "title": "Tsunami Hot Sauce",
+      "group": "product",
+      "cover": "tsunami",
+      "description": [
+        "Product render for a hot sauce brand concept. Single-hue lighting study — everything is driven by one warm key and a controlled falloff, so the glass, the sauce and the peppers read as separate materials without breaking the monochrome mood.",
+        "Blender — modeling, shading, lighting, rendering. Label design by me.",
+        "Includes an 8-second spot: the bottle spins through a ribbon of sauce, a burst of flame clears to reveal the peppers, and the shot settles on the hero frame."
+      ],
+      "media": [
+        { "asset": "tsunami", "alt": "Tsunami hot sauce bottle with red chili peppers at its base, lit by a warm orange glow on a dark red background." },
+        { "asset": "tsunami-video", "alt": "8-second spot for Tsunami hot sauce: sauce ribbon, flame burst and the final hero shot of the bottle with peppers.", "label": "Spot", "note": "8 seconds, with sound. Unmute in the player." }
+      ],
+      "teaser": { "asset": "tsunami-loop", "alt": "Tsunami hot sauce bottle spinning through a ribbon of sauce, then a burst of flame reveals red peppers around it. Loop, no sound." }
+    },
+    {
+      "slug": "advisy-brand-merch",
+      "title": "Advisy Consulting — Brand Merch",
+      "group": "product",
+      "cover": "advisy-mug-laptop",
+      "description": [
+        "Logo design and 3D merch visualization for Advisy Consulting. The same mug, headphones and laptop carried through three lighting setups — a dark studio with blue bokeh, a hard-light pedestal with blind shadows and a desk in natural light — so the brand reads the same in every scene.",
+        "Logo by me. Modeled, shaded, lit and rendered in Blender; the headphones and laptop are the same models as in Border and Concept Laptop, rebranded."
+      ],
+      "media": [
+        { "asset": "advisy-mug-laptop", "alt": "Navy Advisy mug in front of a laptop showing the Advisy website, in a dark studio with blue light." },
+        { "asset": "advisy-mug-white", "alt": "White Advisy mug on a reflective surface with blue bokeh behind it.", "label": "Studio" },
+        { "asset": "advisy-mug-blinds", "alt": "Navy Advisy mug on a white pedestal crossed by diagonal blind shadows.", "label": "Hard light" },
+        { "asset": "advisy-mug-desk", "alt": "White Advisy mug on a wooden desk in natural light, next to a pen.", "label": "Natural light" },
+        { "asset": "advisy-headphones", "alt": "Navy and white headphones with the Advisy mark on the ear cup, against a dark blue background.", "label": "Headphones" },
+        { "asset": "advisy-laptop", "alt": "Laptop floating above a dark reflective floor, its screen showing the Advisy website.", "label": "Laptop" }
+      ]
+    },
+    {
+      "slug": "border-headphones",
+      "title": "Border — Headphones",
+      "group": "product",
+      "cover": "border",
+      "description": [
+        "Consumer product visualization. Focus on soft-goods shading — the fabric ear cushions and matte plastic had to read as clearly different materials on a neutral background, with no scene to hide behind.",
+        "Modeled, shaded, lit and rendered in Blender.",
+        "Includes a 10-second turntable animation and a full breakdown: clay, wireframe and the four-light setup from two angles. The model is ~7k base polygons driven by bevel + subdivision + mirror — light mesh, controlled by modifiers rather than brute force."
+      ],
+      "media": [
+        { "asset": "border", "alt": "Green and cream Border headphones floating on a warm gray background." },
+        { "asset": "border-video", "alt": "Turntable animation of the Border headphones, 10 seconds, no sound.", "label": "Turntable" },
+        { "asset": "border-spin", "alt": "The Border headphones, shown frame by frame from the turntable animation.", "label": "Scroll-driven spin", "note": "The turntable cut into frames that follow the scroll, the way a product launch page uses them. Scroll to rotate." },
+        { "asset": "border-clay", "alt": "Gray clay render of the headphones on white.", "label": "Clay", "process": true },
+        { "asset": "border-wireframe", "alt": "Wireframe view of the headphones on white.", "label": "Wireframe", "process": true },
+        { "asset": "border-lighting-top", "alt": "Top view in the Blender viewport of the headphones with the four area lights outlined.", "label": "Lighting, top view", "process": true },
+        { "asset": "border-lighting", "alt": "Three-quarter view in the Blender viewport of the headphones with the area lights outlined.", "label": "Lighting, three-quarter view", "process": true }
       ]
     },
     {
@@ -70,19 +128,6 @@
       ]
     },
     {
-      "slug": "tsunami-hot-sauce",
-      "title": "Tsunami Hot Sauce",
-      "group": "product",
-      "cover": "tsunami",
-      "description": [
-        "Product render for a hot sauce brand concept. Single-hue lighting study — everything is driven by one warm key and a controlled falloff, so the glass, the sauce and the peppers read as separate materials without breaking the monochrome mood.",
-        "Blender — modeling, shading, lighting, rendering. Label design by me."
-      ],
-      "media": [
-        { "asset": "tsunami", "alt": "Tsunami hot sauce bottle with red chili peppers at its base, lit by a warm orange glow on a dark red background." }
-      ]
-    },
-    {
       "slug": "blue-bell",
       "title": "Blue Bell — Eau de Parfum",
       "group": "product",
@@ -94,9 +139,51 @@
       ],
       "media": [
         { "asset": "blue-bell", "alt": "Clear glass Blue Bell perfume bottle on a white pedestal, with diagonal blind shadows across the wall behind it." },
+        { "asset": "blue-bell-blue", "alt": "Blue Bell perfume bottle in a blue version, on a white pedestal with diagonal blind shadows across a blue wall.", "label": "Variant" },
         { "asset": "blue-bell-clay", "alt": "Gray clay render of the perfume bottle on its pedestal.", "label": "Clay", "process": true },
         { "asset": "blue-bell-wireframe", "alt": "Wireframe view of the perfume bottle showing its subdivision topology.", "label": "Wireframe", "process": true },
         { "asset": "blue-bell-lighting", "alt": "Blender viewport showing the bottle and pedestal surrounded by outlined area lights.", "label": "Lighting", "process": true }
+      ]
+    },
+    {
+      "slug": "otisense-serum",
+      "title": "The Otisense — Serum Packaging",
+      "group": "product",
+      "cover": "otisense",
+      "description": [
+        "Packaging and campaign concept for a skincare/pharma serum. Dropper bottle modeled from scratch, amber glass shading, and a floating particle system standing in for the active formula.",
+        "Brand name, label copy and layout designed by me — this one started as a branding exercise and ended as a render, which is how I like to work.",
+        "Blender + Illustrator."
+      ],
+      "media": [
+        { "asset": "otisense", "alt": "Amber dropper bottle of The Otisense serum surrounded by floating orange spheres on a gray background." },
+        { "asset": "otisense-box", "alt": "The Otisense dropper bottle in front of its white carton box, on an orange background.", "label": "Packaging" }
+      ]
+    },
+    {
+      "slug": "montavila-beer",
+      "title": "Montavila — Craft Beer Can",
+      "group": "product",
+      "cover": "montavila",
+      "description": [
+        "Beverage concept made as a freelance sample: a craft-beer can with an engraved-style blue label and a mountain illustration, beaded with condensation against a dark, out-of-focus backdrop.",
+        "Blender."
+      ],
+      "media": [
+        { "asset": "montavila", "alt": "Blue Montavila craft-beer can with an ornate label and a mountain illustration, covered in condensation, against a dark blurred background." }
+      ]
+    },
+    {
+      "slug": "kb-cap",
+      "title": "KB — Cap",
+      "group": "product",
+      "cover": "kb-cap",
+      "description": [
+        "Apparel concept made as a freelance sample: a black structured cap with a raised gray KB monogram, set against sunlit rocks and a deep blue sky.",
+        "Blender."
+      ],
+      "media": [
+        { "asset": "kb-cap", "alt": "Black baseball cap with a raised gray KB monogram, floating in front of sunlit rocks and blue sky." }
       ]
     },
     {
@@ -113,36 +200,65 @@
       ]
     },
     {
-      "slug": "otisense-serum",
-      "title": "The Otisense — Serum Packaging",
-      "group": "product",
-      "cover": "otisense",
+      "slug": "tecnotech-keyboard",
+      "title": "Tecnotech — Keyboard Spot",
+      "group": "motion",
+      "cover": "tecnotech-video",
       "description": [
-        "Packaging and campaign concept for a skincare/pharma serum. Dropper bottle modeled from scratch, amber glass shading, and a floating particle system standing in for the active formula.",
-        "Brand name, label copy and layout designed by me — this one started as a branding exercise and ended as a render, which is how I like to work.",
-        "Blender + Illustrator."
+        "12-second Spanish-language concept spot for Tecnotech, a fictional keyboard brand. Bold type cards — “¿Necesitas un teclado? Entonces… ¡cómpralo ya! Es en serio” (“Need a keyboard? Then… just buy it. Seriously.”) — cut against macro shots of the keycaps and a floating three-quarter view of the board.",
+        "Modeled, shaded, lit and animated in Blender."
       ],
       "media": [
-        { "asset": "otisense", "alt": "Amber dropper bottle of The Otisense serum surrounded by floating orange spheres on a gray background." }
+        { "asset": "tecnotech-video", "alt": "Keyboard spot: Spanish type cards on black intercut with macro shots of orange and gray keycaps, ending on the Tecnotech logo.", "label": "Spot", "note": "12 seconds, with sound. Unmute in the player." }
       ]
     },
     {
-      "slug": "border-headphones",
-      "title": "Border — Headphones",
-      "group": "product",
-      "cover": "border",
+      "slug": "idiomas-logo",
+      "title": "IDIOMAS — Logo Animation",
+      "group": "motion",
+      "cover": "idiomas-logo-video",
       "description": [
-        "Consumer product visualization. Focus on soft-goods shading — the fabric ear cushions and matte plastic had to read as clearly different materials on a neutral background, with no scene to hide behind.",
-        "Modeled, shaded, lit and rendered in Blender.",
-        "Includes a 10-second turntable animation and a full breakdown: clay, wireframe and the four-light setup from two angles. The model is ~7k base polygons driven by bevel + subdivision + mirror — light mesh, controlled by modifiers rather than brute force."
+        "Logo animation commissioned by the IDIOMAS · Mención Turismo language group at UNIMAR. The camera flies through the negative space of the four icons — plane, globe, camera and suitcase — and pulls back to land on the full mark.",
+        "Built in code with Remotion from the client's logo file, in horizontal and vertical versions."
       ],
       "media": [
-        { "asset": "border", "alt": "Green and cream Border headphones floating on a warm gray background." },
-        { "asset": "border-video", "alt": "Turntable animation of the Border headphones, 10 seconds, no sound.", "label": "Turntable" },
-        { "asset": "border-clay", "alt": "Gray clay render of the headphones on white.", "label": "Clay", "process": true },
-        { "asset": "border-wireframe", "alt": "Wireframe view of the headphones on white.", "label": "Wireframe", "process": true },
-        { "asset": "border-lighting-top", "alt": "Top view in the Blender viewport of the headphones with the four area lights outlined.", "label": "Lighting, top view", "process": true },
-        { "asset": "border-lighting", "alt": "Three-quarter view in the Blender viewport of the headphones with the area lights outlined.", "label": "Lighting, three-quarter view", "process": true }
+        { "asset": "idiomas-logo-video", "alt": "Logo animation: a plane icon flies in, the camera passes through globe, camera and suitcase icons and pulls back to the IDIOMAS Mención Turismo logo.", "label": "Horizontal" },
+        { "asset": "idiomas-logo-vertical", "alt": "Vertical version of the IDIOMAS logo animation.", "label": "Vertical" }
+      ]
+    },
+    {
+      "slug": "phone-array",
+      "title": "Phone Array — Motion Study",
+      "group": "motion",
+      "cover": "phone-array-video",
+      "description": [
+        "4-second motion study. The camera starts on a macro of the phone's frame, pulls back as copies of the handset fan out into an arc, and settles on a full ring against a blue backdrop.",
+        "Modeled, shaded, lit and animated in Blender."
+      ],
+      "media": [
+        { "asset": "phone-array-video", "alt": "Copies of a smartphone fanning out into a ring on a blue background.", "label": "Animation", "note": "4 seconds, with sound. Unmute in the player." }
+      ]
+    },
+    {
+      "slug": "hollow-knight-short",
+      "title": "Hollow Knight — Animated Short",
+      "group": "stylized",
+      "credit": "Fan film. Hollow Knight © Team Cherry.",
+      "cover": "hk-hornet",
+      "description": [
+        "An animated fan short set in the world of Hollow Knight, in three acts. The characters and places are Team Cherry's designs; I rebuilt them in 3D and made the film on my own in Blender — modeling, lighting, animation and rendering — with an AI-assisted workflow.",
+        "Each act has its own palette: the cold blues of the City of Tears, the green of the Dreamers and the warm amber of the final fight."
+      ],
+      "media": [
+        { "asset": "hk-hornet", "alt": "Close-up of Hornet, white mask and red cloak, lit in warm amber with blurred lights behind her." },
+        { "asset": "hk-bench", "alt": "The Knight standing under an iron arch with three round lamps, in a blue night garden.", "label": "Act 1" },
+        { "asset": "hk-dream-statue", "alt": "The Knight in front of a giant stone statue among red grass.", "label": "Act 1" },
+        { "asset": "hk-city-of-tears", "alt": "The City of Tears: a fountain plaza under falling rain, in a deep blue haze.", "label": "Act 2" },
+        { "asset": "hk-dreamers", "alt": "A pale figure inside a glowing green chamber, with the Knight on a walkway beside it.", "label": "Act 3" },
+        { "asset": "hk-dreamscape", "alt": "A cloaked figure on a round platform in a pink, misty dreamscape with glowing wheels.", "label": "Act 3" },
+        { "asset": "hk-arena", "alt": "The Knight holding its nail on cracked amber ground.", "label": "Act 3" },
+        { "asset": "hk-mask", "alt": "A broken horned mask lying on dark ground under blue light.", "label": "Act 3" },
+        { "asset": "greenpath", "alt": "Green moss-covered cavern with hanging rock spikes and a small character in the distance.", "label": "Greenpath", "note": "Modular rock and foliage kit, atmospheric depth built with volumetrics, and a restricted green palette so the characters stay readable." }
       ]
     },
     {
@@ -163,17 +279,17 @@
       ]
     },
     {
-      "slug": "greenpath",
-      "title": "Greenpath — Hollow Knight",
+      "slug": "claude-mascot-loop",
+      "title": "Claude Mascot — Loop",
       "group": "stylized",
-      "cover": "greenpath",
-      "credit": "Fan art. Hollow Knight © Team Cherry.",
+      "credit": "Fan art. Claude © Anthropic.",
+      "cover": "mascot-loop",
       "description": [
-        "Stylized environment from an in-progress animated short based on Hollow Knight. Modular rock and foliage kit, atmospheric depth built with volumetrics, and a restricted green palette so the characters stay readable against a busy background.",
-        "Everything modeled, shaded, lit and rendered by me in Blender."
+        "Seamless 5-second loop: the camera pulls back from an extreme close-up of the character to a wide shot in front of giant extruded letters, then pushes back in to close the loop.",
+        "Modeled, shaded, lit and animated in Blender."
       ],
       "media": [
-        { "asset": "greenpath", "alt": "Green moss-covered cavern with hanging rock spikes and a small character in the distance." }
+        { "asset": "mascot-loop", "alt": "Pink blocky mascot with square eyes standing in front of giant white letters that spell CLAUDE on a blue set. Loop, no sound.", "label": "Loop" }
       ]
     },
     {

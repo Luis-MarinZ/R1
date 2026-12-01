@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://luis-marinz.github.io/R1/sitemap.xml
