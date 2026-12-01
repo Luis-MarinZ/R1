@@ -533,25 +533,6 @@
     "poster": "mascot-loop-poster",
     "audio": false
   },
-  "grow-video-poster": {
-    "type": "image",
-    "width": 720,
-    "height": 1280,
-    "sources": [
-      {
-        "src": "assets/img/grow-video-poster-720.webp",
-        "width": 720
-      }
-    ]
-  },
-  "grow-video": {
-    "type": "video",
-    "src": "assets/video/grow-video.mp4",
-    "width": 720,
-    "height": 1280,
-    "poster": "grow-video-poster",
-    "audio": true
-  },
   "reel-2026-poster": {
     "type": "image",
     "width": 1920,
@@ -578,5 +559,372 @@
     "ext": "webp",
     "width": 900,
     "height": 900
+  },
+  "advisy-mug-laptop": {
+    "type": "image",
+    "width": 1080,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/advisy-mug-laptop-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/advisy-mug-laptop-1080.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "advisy-mug-white": {
+    "type": "image",
+    "width": 1080,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/advisy-mug-white-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/advisy-mug-white-1080.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "advisy-mug-blinds": {
+    "type": "image",
+    "width": 1080,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/advisy-mug-blinds-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/advisy-mug-blinds-1080.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "advisy-mug-desk": {
+    "type": "image",
+    "width": 1080,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/advisy-mug-desk-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/advisy-mug-desk-1080.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "advisy-headphones": {
+    "type": "image",
+    "width": 1500,
+    "height": 1500,
+    "sources": [
+      {
+        "src": "assets/img/advisy-headphones-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/advisy-headphones-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "advisy-laptop": {
+    "type": "image",
+    "width": 1920,
+    "height": 1920,
+    "sources": [
+      {
+        "src": "assets/img/advisy-laptop-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/advisy-laptop-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/advisy-laptop-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "kb-cap": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/kb-cap-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/kb-cap-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/kb-cap-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "montavila": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/montavila-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/montavila-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/montavila-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "otisense-box": {
+    "type": "image",
+    "width": 1080,
+    "height": 1920,
+    "sources": [
+      {
+        "src": "assets/img/otisense-box-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/otisense-box-1080.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "blue-bell-blue": {
+    "type": "image",
+    "width": 1080,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/blue-bell-blue-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/blue-bell-blue-1080.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "frescolita-beige": {
+    "type": "image",
+    "width": 1080,
+    "height": 1920,
+    "sources": [
+      {
+        "src": "assets/img/frescolita-beige-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/frescolita-beige-1080.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "hk-hornet": {
+    "type": "image",
+    "width": 2048,
+    "height": 1152,
+    "sources": [
+      {
+        "src": "assets/img/hk-hornet-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/hk-hornet-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/hk-hornet-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "hk-city-of-tears": {
+    "type": "image",
+    "width": 2048,
+    "height": 1152,
+    "sources": [
+      {
+        "src": "assets/img/hk-city-of-tears-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/hk-city-of-tears-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/hk-city-of-tears-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "hk-bench": {
+    "type": "image",
+    "width": 2048,
+    "height": 1152,
+    "sources": [
+      {
+        "src": "assets/img/hk-bench-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/hk-bench-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/hk-bench-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "hk-dreamers": {
+    "type": "image",
+    "width": 2048,
+    "height": 1152,
+    "sources": [
+      {
+        "src": "assets/img/hk-dreamers-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/hk-dreamers-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/hk-dreamers-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "hk-dream-statue": {
+    "type": "image",
+    "width": 2048,
+    "height": 1152,
+    "sources": [
+      {
+        "src": "assets/img/hk-dream-statue-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/hk-dream-statue-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/hk-dream-statue-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "hk-arena": {
+    "type": "image",
+    "width": 2048,
+    "height": 1152,
+    "sources": [
+      {
+        "src": "assets/img/hk-arena-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/hk-arena-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/hk-arena-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "hk-dreamscape": {
+    "type": "image",
+    "width": 2048,
+    "height": 1152,
+    "sources": [
+      {
+        "src": "assets/img/hk-dreamscape-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/hk-dreamscape-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/hk-dreamscape-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "hk-mask": {
+    "type": "image",
+    "width": 2048,
+    "height": 1152,
+    "sources": [
+      {
+        "src": "assets/img/hk-mask-800.webp",
+        "width": 800
+      },
+      {
+        "src": "assets/img/hk-mask-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "assets/img/hk-mask-2048.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "idiomas-logo-video-poster": {
+    "type": "image",
+    "width": 1920,
+    "height": 1080,
+    "sources": [
+      {
+        "src": "assets/img/idiomas-logo-video-poster-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
+  "idiomas-logo-video": {
+    "type": "video",
+    "src": "assets/video/idiomas-logo-video.mp4",
+    "width": 1920,
+    "height": 1080,
+    "poster": "idiomas-logo-video-poster",
+    "audio": false
+  },
+  "idiomas-logo-vertical-poster": {
+    "type": "image",
+    "width": 1080,
+    "height": 1920,
+    "sources": [
+      {
+        "src": "assets/img/idiomas-logo-vertical-poster-1080.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "idiomas-logo-vertical": {
+    "type": "video",
+    "src": "assets/video/idiomas-logo-vertical.mp4",
+    "width": 1080,
+    "height": 1920,
+    "poster": "idiomas-logo-vertical-poster",
+    "audio": false
   }
 }

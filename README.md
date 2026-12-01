@@ -135,12 +135,18 @@ generados.
 
 ### Animaciones nuevas, reel y demo de scroll
 
-`tools/preparar_animaciones.py` genera las versiones web de las animaciones añadidas en diciembre
-de 2026 sin tocar los originales (lee de `Descargas` y de `assets/video/`):
+`tools/preparar_animaciones.py` genera las versiones web de las piezas añadidas en diciembre
+de 2026 sin tocar los originales (lee de `Descargas`, `Animaciones`, `Renders`, la carpeta
+`3D y Render` del escritorio y `assets/video/`):
 
-- Los videos de Tsunami, Tecnotech, Phone Array, la mascota y Grow, con su póster. Los que tienen
-  sonido lo conservan (`"audio": true`); en la página empiezan en silencio y se activa desde los
-  controles.
+- Los videos de Tsunami, Tecnotech, Phone Array, la mascota y el logo de IDIOMAS, con su póster.
+  Los que tienen sonido lo conservan (`"audio": true`); en la página empiezan en silencio y se
+  activa desde los controles.
+- Las imágenes de `IMAGENES` (Advisy, Montavila, KB, las variantes de Otisense, Blue Bell y
+  Frescolita, y los fotogramas del corto de Hollow Knight), en WebP a 800 px, 1600 px y ancho
+  original.
+- `RETIRADOS` lista las piezas que salieron del portafolio: el script borra sus entradas de
+  `assets.json` y sus archivos.
 - `assets/video/reel-2026.mp4`: el reel de 25 segundos que va arriba del inicio (`site.reel`).
   La lista de cortes está en `REEL`; las piezas cuadradas y verticales van encuadradas sobre el
   color de fondo del sitio, sin recortarlas.
