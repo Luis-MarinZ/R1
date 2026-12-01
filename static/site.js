@@ -154,3 +154,32 @@
     apply();
   });
 })();
+
+// Títulos y textos que aparecen al entrar en pantalla. Solo se esconden los que
+// al cargar aún quedan por debajo de lo visible, así que nada parpadea; sin este
+// script, o con movimiento reducido, todo se ve desde el principio.
+(function () {
+  "use strict";
+  var els = document.querySelectorAll("[data-reveal]");
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove("rv-wait");
+        entry.target.classList.add("rv-in");
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -12% 0px" }
+  );
+
+  var fold = window.innerHeight * 0.88;
+  els.forEach(function (el) {
+    if (el.getBoundingClientRect().top < fold) return;
+    el.classList.add("rv-wait");
+    observer.observe(el);
+  });
+})();

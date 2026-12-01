@@ -173,6 +173,19 @@ la imagen fija.
 - En las páginas de proyecto, el resto de imágenes se reparte en filas de la misma altura.
   Ninguna imagen se recorta: todas se muestran con su proporción.
 
+### Títulos en movimiento
+
+- Al cargar, el nombre sube palabra a palabra y cada letra se ensancha con el eje de anchura de
+  Archivo; el título de cada proyecto sube igual y el resto de la cabecera llega detrás. Es CSS
+  puro (`site.css`), así que funciona aunque falle el JavaScript.
+- Al bajar, los títulos de sección suben y su línea se dibuja de izquierda a derecha, y el texto
+  de cada tarjeta aparece al entrar en pantalla. Lo que ya se ve al cargar no se anima, así que
+  nada parpadea.
+- Con ratón, cada letra del nombre engorda al pasar por encima.
+- `build.py` parte los títulos en palabras con `split_title()`; el nombre, además, en letras, con
+  un `aria-label` para que los lectores de pantalla no lo deletreen.
+- Con movimiento reducido o al imprimir, todo está quieto y completo.
+
 ## Textos y `site.url`
 
 Los textos se cambian en `content/site.json`; después, reconstruye.
@@ -209,7 +222,8 @@ Notas:
 No usa analítica, cookies, rastreadores, formularios ni recursos de otros dominios. El único
 contacto es el enlace `mailto:`. El único JavaScript es `static/site.js`, que reproduce los videos
 solo mientras están en pantalla y si el sistema no pide movimiento reducido (si pausas uno a mano,
-no vuelve a arrancar solo) y mueve la demo de scroll, y el script de la 404. Sin JavaScript se ve todo el contenido y los
+no vuelve a arrancar solo), mueve la demo de scroll y hace aparecer los títulos al bajar, y el
+script de la 404. Sin JavaScript se ve todo el contenido y los
 videos se reproducen con sus controles.
 
 La fuente es [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL Open Font License 1.1, ver

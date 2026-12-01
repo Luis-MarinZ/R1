@@ -60,6 +60,33 @@ def heading(text) -> str:
     return e(text).replace(" \u2014 ", "&nbsp;\u2014 ")
 
 
+def split_title(text, letters=False) -> str:
+    """Título partido en palabras para animarlo (cada una con su índice en --w).
+    Con letters=True, cada letra va además en su propio span con --c. La raya « — »
+    queda pegada a la palabra anterior, como en heading(). Sin CSS de movimiento,
+    los spans no cambian nada: el texto se ve y se lee igual."""
+    words = str(text).replace(" \u2014 ", "\u00a0\u2014 ").split(" ")
+    out, c = [], 0
+    for w, word in enumerate(words):
+        if letters:
+            inner = ""
+            for ch in word:
+                inner += f'<span class="c" style="--c:{c}">{e(ch)}</span>'
+                c += 1
+        else:
+            inner = e(word)
+        inner = inner.replace("\u00a0", "&nbsp;")
+        out.append(f'<span class="w" style="--w:{w}"><span class="wi">{inner}</span></span>')
+    return " ".join(out)
+
+
+def name_title(text) -> str:
+    """Encabezado del nombre partido en letras. Los lectores de pantalla leen el
+    aria-label y no las letras sueltas; el texto de la página sigue siendo uno solo."""
+    return (f'<h1 class="intro-name" id="intro-name" aria-label="{e(text)}">'
+            f'<span aria-hidden="true">{split_title(text, letters=True)}</span></h1>')
+
+
 def url_path(path: str) -> str:
     return quote(path, safe="/-._~")
 
@@ -368,9 +395,6 @@ class Site:
         """En el inicio, el «teaser» (un video corto) sustituye a la portada."""
         return p.get("teaser") or self.cover_media(p)
 
-    def has_video(self, p) -> bool:
-        return any(self.assets[m["asset"]]["type"] in ("video", "sequence") for m in p["media"])
-
     def extras(self, p) -> str:
         """Qué más trae el proyecto, con las etiquetas de site.json."""
         cover = self.cover_media(p)
@@ -415,7 +439,7 @@ class Site:
 
     # ---- marco de página ---------------------------------------------------
 
-    def head(self, *, root, path, title, description, og_type, scripts) -> str:
+    def head(self, *, root, path, title, description, og_type) -> str:
         s = self.site
         lines = [
             "<!doctype html>",
@@ -448,10 +472,9 @@ class Site:
             f'<link rel="icon" href="{root}{FAVICON}" type="image/svg+xml">',
             f'<link rel="preload" href="{root}{FONT}" as="font" type="font/woff2" crossorigin>',
             f'<link rel="stylesheet" href="{root}{CSS}?v={self.css_v}">',
+            f'<script src="{root}{JS}?v={self.js_v}" defer></script>',
+            "</head>",
         ]
-        if scripts:
-            lines.append(f'<script src="{root}{JS}?v={self.js_v}" defer></script>')
-        lines.append("</head>")
         return "\n".join(lines)
 
     def header(self, home: str, is_home: bool) -> str:
@@ -481,11 +504,11 @@ class Site:
 </footer>"""
 
     def page(self, *, root, path, title, description, main, og_type="website",
-             scripts=False, is_home=False) -> str:
+             is_home=False) -> str:
         home = root or "./"
         return "\n".join([
             self.head(root=root, path=path, title=title, description=description,
-                      og_type=og_type, scripts=scripts),
+                      og_type=og_type),
             "<body>",
             self.header(home, is_home),
             '<main id="main">',
@@ -513,7 +536,7 @@ class Site:
         return f"""<section class="intro intro--{'side' if side else 'stack'} wrap"{id_attr} aria-labelledby="intro-name">
 <div class="intro-text">
 <div>
-<h1 class="intro-name" id="intro-name">{e(s["name"])}</h1>
+{name_title(s["name"])}
 <p class="intro-role">{e(s["role"])}</p>
 </div>
 <div>
@@ -536,7 +559,7 @@ class Site:
         return f"""<section class="intro intro--reel wrap"{id_attr} aria-labelledby="intro-name">
 <div class="intro-text">
 <div>
-<h1 class="intro-name" id="intro-name">{e(s["name"])}</h1>
+{name_title(s["name"])}
 <p class="intro-role">{e(s["role"])}</p>
 </div>
 <div>
@@ -565,7 +588,7 @@ class Site:
         credit = f'\n<p class="cap-note">{e(p["credit"])}</p>' if p.get("credit") else ""
         return f"""<li class="{classes}" style="--ar:{fmt(ratio)}">
 <div class="work-media">{self.media_el(self.home_media(p), sizes, "")}</div>
-<div class="work-text">
+<div class="work-text" data-reveal>
 <div class="work-head"><span class="label">{self.number[p["slug"]]}</span>
 <h3 class="work-title"><a class="card-link" href="work/{p["slug"]}/">{heading(p["title"])}</a></h3></div>
 <div class="work-body">
@@ -582,7 +605,7 @@ class Site:
             credit += f'\n<p class="cap-meta label">{e(meta)}</p>'
         return f"""<article class="jitem card" style="--ar:{fmt(ratio)}">
 {self.media_el(self.home_media(p), sizes, "")}
-<div class="cap"><span class="label">{self.number[p["slug"]]}</span>
+<div class="cap" data-reveal><span class="label">{self.number[p["slug"]]}</span>
 <h3 class="cap-title"><a class="card-link" href="work/{p["slug"]}/">{heading(p["title"])}</a></h3>{credit}
 </div>
 </article>"""
@@ -590,7 +613,7 @@ class Site:
     def group_section(self, g, items, primary: bool, anchor: str) -> str:
         gid = f"group-{g['id']}"
         id_attr = f' id="{anchor}"' if anchor else ""
-        head = f"""<div class="group-head"><h2 class="group-title" id="{gid}">{e(g["label"])}</h2></div>"""
+        head = f"""<div class="group-head" data-reveal><h2 class="group-title" id="{gid}">{split_title(g["label"])}</h2></div>"""
         if primary:
             lis, flip = [], False
             for p in items:
@@ -620,7 +643,7 @@ class Site:
         )
         links_html = f'\n<ul class="links" role="list">\n{links}\n</ul>' if links else ""
         return f"""<section class="about wrap" id="about" aria-labelledby="about-title">
-<div class="section-head"><h2 class="section-title" id="about-title">About</h2></div>
+<div class="section-head" data-reveal><h2 class="section-title" id="about-title">{split_title("About")}</h2></div>
 <div class="about-body">
 <div class="about-text">
 {paras}
@@ -641,7 +664,7 @@ class Site:
 </div>
 </div>
 </section>
-<section class="contact wrap" id="contact" aria-labelledby="contact-title">
+<section class="contact wrap" id="contact" aria-labelledby="contact-title" data-reveal>
 <h2 class="label" id="contact-title">Contact</h2>
 <p class="contact-email"><a href="mailto:{e(s["email"])}">{e(s["email"])}</a></p>{links_html}
 </section>"""
@@ -672,8 +695,6 @@ class Site:
             title=f"{s['name']} — {s['role']}",
             description=s["description"],
             main="\n".join(parts),
-            scripts=has_reel or any(
-                self.assets[self.home_media(p)["asset"]]["type"] == "video" for p in self.projects),
             is_home=True,
         )
 
@@ -699,7 +720,7 @@ class Site:
 <div class="project-top project-top--{layout}">
 <header class="project-head">
 <p class="label">{self.number[p["slug"]]} · {e(self.group_label[p["group"]])}</p>
-<h1 class="project-title" id="project-title">{heading(p["title"])}</h1>{credit}
+<h1 class="project-title" id="project-title">{split_title(p["title"])}</h1>{credit}
 </header>
 <figure class="cover" style="--ar:{fmt(ratio)}">
 {self.media_el(cover, sizes, root, priority=True)}
@@ -738,13 +759,13 @@ class Site:
             label = f'<span class="label">{e(m["label"])}</span> ' if m.get("label") else ""
             note = f'\n<p class="process-note">{label}{e(m.get("note", ""))}</p>' if label or m.get("note") else ""
             parts.append(f"""<section class="demo" aria-labelledby="{did}">
-<div class="section-head"><h2 class="section-title" id="{did}">Web demo</h2>{note}</div>
+<div class="section-head" data-reveal><h2 class="section-title" id="{did}">{split_title("Web demo")}</h2>{note}</div>
 {self.sequence(m, root)}
 </section>""")
         if process:
             note = f'\n<p class="process-note">{e(shared_note)}</p>' if shared_note else ""
             parts.append(f"""<section class="process" aria-labelledby="process-title">
-<div class="section-head"><h2 class="section-title" id="process-title">Process</h2>{note}</div>
+<div class="section-head" data-reveal><h2 class="section-title" id="process-title">{split_title("Process")}</h2>{note}</div>
 {self.rows([(m["asset"], m) for m in process], figure, ROW_H)}
 </section>""")
         parts.append("</article>")
@@ -765,7 +786,6 @@ class Site:
             description=p["description"][0],
             main="\n".join(parts),
             og_type="article",
-            scripts=self.has_video(p),
         )
 
     # ---- 404 ------------------------------------------------------------------
@@ -842,7 +862,7 @@ class Site:
 </header>
 <main id="main" class="notfound wrap">
 <p class="label">404</p>
-<h1 class="project-title">Page not found</h1>
+<h1 class="project-title">{split_title("Page not found")}</h1>
 <p>This page doesn't exist or has moved.</p>
 <p>{link("", "Go to the home page")} or write to <a href="mailto:{e(s["email"])}">{e(s["email"])}</a>.</p>
 </main>{script}
